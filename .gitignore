@@ -1,0 +1,12 @@
+# 本地门禁状态与证据（运行期生成，不入库）
+.hunt/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# 日志 / 临时文件
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

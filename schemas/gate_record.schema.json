@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "hunt-skill 强门禁状态",
+  "description": "state 文件 .hunt/gate-state.json。由 scripts/gate.py 写入与校验；只有 pass / blocked 两态，带缺口放行必须绑定用户原话授权。",
+  "type": "object",
+  "required": ["case", "gates"],
+  "additionalProperties": true,
+  "properties": {
+    "case": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gate1_open":  { "$ref": "#/definitions/gateRecord" },
+        "gate2_repro": { "$ref": "#/definitions/gateRecord" },
+        "gate3_scope": { "$ref": "#/definitions/gateRecord" },
+        "gate4_owner": { "$ref": "#/definitions/gateRecord" }
+      }
+    }
+  },
+  "definitions": {
+    "gateRecord": {
+      "type": "object",
+      "required": ["status", "fields", "evidence", "gaps", "gaps_hash", "approval", "set_at"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["pass", "blocked"],
+          "description": "pass = 通过；blocked = 阻断（等价于未通过，钩子 exit 2）"
+        },
+        "fields": {
+          "type": "object",
+          "description": "该门禁的结构化必填项，键随门禁不同"
+        },
+        "evidence": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "gaps": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "缺口。空数组 = 无缺口；非空时必须有 approval 才能 pass"
+        },
+        "gaps_hash": {
+          "type": "string",
+          "description": "缺口清单哈希。缺口一变，原 approval 立即失效"
+        },
+        "approval": {
+          "type": ["object", "null"],
+          "required": ["quote", "at", "gaps_hash"],
+          "additionalProperties": false,
+          "properties": {
+            "quote": { "type": "string", "minLength": 6, "description": "用户本人原话，不接受 agent 概括" },
+            "at": { "type": "string" },
+            "gaps_hash": { "type": "string" }
+          }
+        },
+        "set_at": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "description": "pass 且有缺口 ⇒ 必须有用户原话授权",
+          "if": {
+            "properties": {
+              "status": { "const": "pass" },
+              "gaps": { "minItems": 1 }
+            },
+            "required": ["status", "gaps"]
+          },
+          "then": {
+            "properties": { "approval": { "type": "object" } },
+            "required": ["approval"]
+          }
+        },
+        {
+          "description": "有缺口且无授权 ⇒ 只能是 blocked",
+          "if": {
+            "properties": {
+              "approval": { "type": "null" },
+              "gaps": { "minItems": 1 }
+            },
+            "required": ["approval", "gaps"]
+          },
+          "then": {
+            "properties": { "status": { "const": "blocked" } },
+            "required": ["status"]
+          }
+        }
+      ]
+    }
+  }
+}
