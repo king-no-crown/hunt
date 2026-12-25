@@ -4,13 +4,6 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [1.0.1] - 2026-12-24
-
-### Changed
-
-- Rewrote `README.md` in English, with a concise overview of the two modes (Learning / Positioning) and the hard-gate design
-- Clarified the project pitch in the README and repository description
-
 ## [1.0.0] - 2026-12-24
 
 ### 新增
@@ -22,6 +15,6 @@
   - 两种工作模式：学习特性（建档）、现象定位（五阶段 + AAR）
   - 脚本：`gate.py`、`archive_lint.py`、`api_inventory.py`
   - 参考资料：门禁细则、设备取证手册、日志映射、浏览器复现手册、建档模板与示例档案
+  - 英文 README，概述双模式（Learning / Positioning）与强门禁设计
 
 [1.0.0]: https://github.com/king-no-crown/hunt/releases/tag/v1.0.0
-[1.0.1]: https://github.com/king-no-crown/hunt/releases/tag/v1.0.1

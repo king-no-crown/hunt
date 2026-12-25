@@ -1,6 +1,6 @@
 # `hunt-skill`
 
-[![Version](https://img.shields.io/badge/version-1.0.1-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 **hunt-skill is a Claude Code skill for reproducing and localizing device-feature bugs on firewall / gateway appliances across the Web config plane → Agent control plane → VPP data plane.** It works in two modes — **Learning Mode**, which captures a real user workflow as a reusable feature archive, and **Positioning Mode**, which reproduces a reported bug and pins the exact layer where it breaks — and its core is a **hard gate system** (1 archive gate + 4 state-machine gates, `pass` / `blocked` only) that forbids any conclusion without timestamped, file-level evidence, and requires the user's own words before a gap can be waived.
@@ -120,7 +120,7 @@ python scripts/archive_lint.py [--check|--fix-index]   # Archive structure lint 
 
 ## 7. Versioning and updates
 
-Current version: **1.0.1**; see [CHANGELOG.md](CHANGELOG.md) for release history.
+Current version: **1.0.0**; see [CHANGELOG.md](CHANGELOG.md) for release history.
 
 Update workflow:
 
@@ -129,7 +129,7 @@ Update workflow:
    ```bash
    git add .
    git commit -m "feat: describe the change"
-   git tag -a v1.0.2 -m "v1.0.2"
+   git tag -a v1.0.1 -m "v1.0.1"
    git push origin main --follow-tags
    ```
 3. Version rules: fixes bump the patch (1.0.x), new capabilities bump the minor (1.x.0), breaking changes bump the major (2.0.0)
